@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{:: #content}, 'Đăng ký tài khoản')}">
+<body>
+<section id="content">
+    <form class="ui form segment" th:action="@{/register}" th:object="${registrationForm}" method="post"
+          th:classappend="${#fields.hasErrors('*')} ? 'error'" style="max-width:480px">
+        <div class="field" th:classappend="${#fields.hasErrors('fullName')} ? 'error'">
+            <label for="fullName">Họ tên</label><input id="fullName" th:field="*{fullName}" type="text"/></div>
+        <div class="field" th:classappend="${#fields.hasErrors('email')} ? 'error'">
+            <label for="email">Email</label><input id="email" th:field="*{email}" type="email"/></div>
+        <div class="field" th:classappend="${#fields.hasErrors('username')} ? 'error'">
+            <label for="username">Tên đăng nhập</label><input id="username" th:field="*{username}" type="text"/></div>
+        <div class="field" th:classappend="${#fields.hasErrors('password')} ? 'error'">
+            <label for="password">Mật khẩu</label><input id="password" th:field="*{password}" type="password"/></div>
+        <div class="ui error message"><ul class="list"><li th:each="e : ${#fields.allErrors()}" th:text="${e}"></li></ul></div>
+        <button type="submit" class="ui primary button">Đăng ký</button>
+    </form>
+</section>
+</body>
+</html>

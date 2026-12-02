@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout :: layout(~{:: #content}, ${book.name})}">
+<body>
+<section id="content">
+    <div class="ui segment"><div class="ui items"><div class="item">
+        <div class="image"><div class="cover" style="width:175px"><i class="book icon"></i></div></div>
+        <div class="content">
+            <div class="header" th:text="${book.name}">Tên sách</div>
+            <div class="meta"><span th:text="'Tác giả: ' + ${book.author}"></span></div>
+            <div class="description"><p th:text="${book.description}">Mô tả</p></div>
+            <div class="extra">
+                <span th:each="c : ${book.categories}" class="ui label" th:text="${c}"></span>
+                <h3 th:text="${{book.price}}">0 ₫</h3>
+                <p>Còn trong kho: <b th:text="${quantity}">10</b></p>
+                <form class="ui form" method="post" th:action="@{/cart}" th:if="${orderable}" sec:authorize="!hasRole('ADMIN')">
+                    <input type="hidden" name="pid" th:value="${book.id}"/>
+                    <div class="inline field"><label for="number">Số lượng</label>
+                        <input id="number" type="number" name="number" min="1" value="1" style="width:90px"/></div>
+                    <button type="submit" class="ui primary labeled icon button"><i class="cart plus icon"></i>Thêm vào giỏ</button>
+                </form>
+                <div class="ui orange label" th:unless="${orderable}">Hết hàng</div>
+            </div>
+        </div>
+    </div></div></div>
+</section>
+</body>
+</html>

@@ -1,0 +1,7 @@
+body { background: #f7f5f0; }
+.brand { padding: 1.5em 0 .5em; }
+.brand h1 { color: #7a3e12; margin: 0; }
+.cover { height: 150px; display: flex; align-items: center; justify-content: center;
+         background: linear-gradient(135deg, #7a3e12, #c98b4f); color: #fff; }
+.cover i.icon { font-size: 4em; margin: 0; }
+input.fieldError { border-color: red !important; }

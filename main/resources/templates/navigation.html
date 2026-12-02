@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<nav th:fragment="navigation">
+    <div class="ui menu">
+        <a class="item" th:href="@{/books}"><i class="list icon"></i>Danh mục sách</a>
+        <a class="item" th:href="@{/cart}" sec:authorize="hasRole('CUSTOMER')">
+            <i class="shopping cart icon"></i>Giỏ hàng
+            <span class="ui mini label" th:if="${session.cart != null and !session.cart.isEmpty()}"
+                  th:text="${session.cart.size()}">2</span>
+        </a>
+        <a class="item" th:href="@{/stock}" sec:authorize="hasRole('ADMIN')">Kho sách</a>
+        <div class="right menu">
+            <a class="item" th:href="@{/register}" sec:authorize="!isAuthenticated()">Đăng ký</a>
+            <a class="item" th:href="@{/login}" sec:authorize="!isAuthenticated()">Đăng nhập</a>
+            <span class="item" sec:authorize="isAuthenticated()">
+                <i class="user icon"></i><span sec:authentication="name">user</span></span>
+            <form class="item" sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
+                <button type="submit" class="ui small button">Đăng xuất</button>
+            </form>
+        </div>
+    </div>
+</nav>
+</body>
+</html>

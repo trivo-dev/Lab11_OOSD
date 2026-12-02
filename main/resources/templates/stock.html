@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{:: #content}, 'Kho sách')}">
+<body>
+<section id="content">
+    <table class="ui celled table">
+        <thead><tr><th>Sách</th><th>Giá</th><th>Tồn kho</th><th>Nhập thêm</th></tr></thead>
+        <tbody>
+        <tr th:each="item : ${stock}" th:classappend="${item.quantity.isZeroOrNegative()} ? 'negative'">
+            <td th:text="${item.product.name}">Tên sách</td>
+            <td th:text="${{item.product.price}}">0 ₫</td>
+            <td th:text="${item.quantity}">10</td>
+            <td><form class="ui mini form" th:action="@{/stock/restock}" method="post">
+                <input type="hidden" name="pid" th:value="${item.product.id}"/>
+                <div class="inline fields" style="margin:0">
+                    <input type="number" name="amount" min="1" value="5" style="width:80px"/>
+                    <button class="ui mini button" type="submit">Nhập</button></div>
+            </form></td>
+        </tr>
+        </tbody>
+    </table>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{:: #content}, 'Danh mục sách')}">
+<body>
+<section id="content">
+    <form class="ui form" th:action="@{/books}" method="get">
+        <div class="fields">
+            <div class="eight wide field"><input type="text" name="q" th:value="${q}" placeholder="Tìm theo tên sách..."/></div>
+            <div class="five wide field">
+                <select class="ui dropdown" name="category">
+                    <option value="">-- Tất cả thể loại --</option>
+                    <option th:each="c : ${categories}" th:value="${c}" th:text="${c}" th:selected="${c == category}"></option>
+                </select>
+            </div>
+            <div class="three wide field"><button class="ui fluid button" type="submit"><i class="search icon"></i>Lọc</button></div>
+        </div>
+    </form>
+    <div class="ui four stackable link cards">
+        <a class="ui card" th:each="book : ${books}" th:href="@{/book/{id}(id=${book.id})}">
+            <div class="cover"><i class="book icon"></i></div>
+            <div class="content">
+                <div class="header" th:text="${book.name}">Tên sách</div>
+                <div class="meta" th:text="${book.author}">Tác giả</div>
+            </div>
+            <div class="extra content">
+                <span class="right floated"><b th:text="${{book.price}}">0 ₫</b></span>
+                <span th:each="c : ${book.categories}" class="ui tiny label" th:text="${c}">Thể loại</span>
+            </div>
+        </a>
+    </div>
+    <p th:if="${books.isEmpty()}">Không tìm thấy sách phù hợp.</p>
+</section>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{:: #content}, 'Đăng nhập')}">
+<body>
+<section id="content">
+    <div class="ui positive message" th:if="${param.registered}">Đăng ký thành công, mời đăng nhập.</div>
+    <div class="ui negative message" th:if="${param.error}">Sai tên đăng nhập hoặc mật khẩu.</div>
+    <form class="ui form segment" th:action="@{/login}" method="post" style="max-width:420px">
+        <div class="field"><label for="username">Tên đăng nhập</label>
+            <input type="text" id="username" name="username" autofocus="autofocus"/></div>
+        <div class="field"><label for="password">Mật khẩu</label>
+            <input type="password" id="password" name="password"/></div>
+        <button type="submit" class="ui primary button">Đăng nhập</button>
+    </form>
+</section>
+</body>
+</html>
